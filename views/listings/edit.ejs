@@ -1,53 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edit</title>
-  </head>
-  <body>
-    <h2>Here you can edit your list</h2>
-    <form method="post" action="/listings/<%= listing._id %>?_method=PUT">
-      <input
-        name="listing[title]"
-        type="text"
-        placeholder="enter title"
-        value="<%= listing.title %>"
-      /><br /><br />
-      <textarea
-        name="description"
-        id=""
-        cols="30"
-        rows="10"
-        placeholder="enter description"
-      >
+<% layout("/layouts/boilerplate") %>
+<body>
+  <h2>Here you can edit your list</h2>
+  <form method="post" action="/listings/<%= listing._id %>?_method=PUT">
+    <input
+      name="listing[title]"
+      type="text"
+      placeholder="enter title"
+      value="<%= listing.title %>"
+    /><br /><br />
+    <textarea
+      name="description"
+      id=""
+      cols="30"
+      rows="10"
+      placeholder="enter description"
+    >
 <%= listing.description %></textarea
-      ><br /><br />
-      <input
-        name="listing[image]"
-        type="text"
-        placeholder="enter image URL"
-        value="<%= listing.image %>"
-      /><br /><br />
-      <input
-        type="number"
-        placeholder="enter price"
-        name="listing[price]"
-        value="<%= listing.price %>"
-      /><br /><br />
-      <input
-        type="text"
-        placeholder="enter country"
-        name="listing[country]"
-        value="<%= listing.country %>"
-      /><br /><br />
-      <input
-        type="text"
-        placeholder="enter location"
-        name="listing[location]"
-        value="<%= listing.location %>"
-      /><br /><br />
-      <button>Submit</button>
-    </form>
-  </body>
-</html>
+    ><br /><br />
+    <input
+      name="listing[image]"
+      type="text"
+      placeholder="enter image URL"
+      value="<%= listing.image %>"
+    /><br /><br />
+    <input
+      type="number"
+      placeholder="enter price"
+      name="listing[price]"
+      value="<%= listing.price %>"
+    /><br /><br />
+    <input
+      type="text"
+      placeholder="enter country"
+      name="listing[country]"
+      value="<%= listing.country %>"
+    /><br /><br />
+    <input
+      type="text"
+      placeholder="enter location"
+      name="listing[location]"
+      value="<%= listing.location %>"
+    /><br /><br />
+    <button>Submit</button>
+  </form>
+</body>
